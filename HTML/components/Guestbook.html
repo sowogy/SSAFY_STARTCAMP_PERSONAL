@@ -1,0 +1,22 @@
+<div class="fade-in-component guestbook-container">
+  <form id="guestbook-form" class="guestbook-form">
+    <div class="form-group">
+      <label for="nickname">작성자 닉네임</label>
+      <input type="text" id="nickname" class="form-input" placeholder="닉네임을 입력해주세요" required maxlength="12">
+    </div>
+    <div class="form-group">
+      <label for="message">포동이에게 한마디</label>
+      <textarea id="message" class="form-input" placeholder="메시지를 남겨주세요!" required maxlength="150"></textarea>
+    </div>
+    <button type="submit" class="submit-btn">
+      <span>🐾 남기기</span>
+    </button>
+  </form>
+
+  <div class="comments-section">
+    <h4 class="comments-title">포동이에게 온 메시지들</h4>
+    <div id="comments-list" class="comments-list">
+      <!-- JavaScript will load comments dynamically here -->
+    </div>
+  </div>
+</div>
