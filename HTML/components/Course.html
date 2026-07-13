@@ -1,25 +1,25 @@
-<div class="fade-in-component course-container">
-  <div style="text-align: center; margin-bottom: 5px;">
-    <h3 style="font-size: 1.25rem; font-weight: 700; color: var(--primary-color);">포동이가 좋아하는 산책 코스 🌳</h3>
-    <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 5px;">포동이와 함께 자주 가는 부산의 아름다운 자연 산책로를 소개합니다.</p>
+<div class="fade-in-component flex flex-col gap-6">
+  <div class="text-center mb-[5px]">
+    <h3 class="text-[1.25rem] font-bold text-brand-primary">포동이가 좋아하는 산책 코스 🌳</h3>
+    <p class="text-[0.9rem] text-brand-text-light mt-[5px]">포동이와 함께 자주 가는 부산의 아름다운 자연 산책로를 소개합니다.</p>
   </div>
 
-  <div class="course-layout">
+  <div class="grid grid-cols-[1.2fr_1.8fr] max-md:grid-cols-1 gap-5">
     <!-- Left: Course Selection List -->
-    <div class="course-list">
-      <div class="course-card active" data-id="eulsukdo">
-        <span class="course-title">🏞️ 을숙도 생태공원</span>
-        <p class="course-desc">낙동강 하구의 드넓은 철새 도래지로, 드넓은 잔디밭과 억새밭 산책로가 평화롭게 조성되어 강아지와 힐링하기 좋은 코스입니다.</p>
-        <div class="course-meta">
+    <div class="flex flex-col gap-[15px]">
+      <div class="course-card active bg-brand-card-item border border-brand-border rounded-2xl p-5 cursor-pointer transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col gap-2 hover:border-brand-primary-light hover:-translate-y-[3px] hover:shadow-[0_8px_20px_rgba(140,98,57,0.08)] dark:hover:shadow-[0_8px_20px_rgba(0,0,0,0.3)] [&.active]:bg-brand-primary-light/[0.06] [&.active]:border-brand-primary-light [&.active]:-translate-y-[3px] [&.active]:shadow-[0_8px_20px_rgba(140,98,57,0.08)] dark:[&.active]:shadow-[0_8px_20px_rgba(0,0,0,0.3)]" data-id="eulsukdo">
+        <span class="font-bold text-brand-primary text-[1.15rem] flex items-center gap-2">🏞️ 을숙도 생태공원</span>
+        <p class="text-[0.88rem] text-brand-text-light leading-normal">낙동강 하구의 드넓은 철새 도래지로, 드넓은 잔디밭과 억새밭 산책로가 평화롭게 조성되어 강아지와 힐링하기 좋은 코스입니다.</p>
+        <div class="flex gap-[15px] text-[0.8rem] text-brand-primary-light font-semibold">
           <span>📍 부산 사하구</span>
           <span>🐾 추천: 가을 억새 산책</span>
         </div>
       </div>
 
-      <div class="course-card" data-id="samrak">
-        <span class="course-title">🌸 삼락생태공원</span>
-        <p class="course-desc">끝없는 갈대밭과 계절 야생화 단지가 어우러진 초대형 자연 공원으로, 강아지가 다양한 냄새를 가득 맡을 수 있는 노즈워크 천국입니다.</p>
-        <div class="course-meta">
+      <div class="course-card bg-brand-card-item border border-brand-border rounded-2xl p-5 cursor-pointer transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col gap-2 hover:border-brand-primary-light hover:-translate-y-[3px] hover:shadow-[0_8px_20px_rgba(140,98,57,0.08)] dark:hover:shadow-[0_8px_20px_rgba(0,0,0,0.3)] [&.active]:bg-brand-primary-light/[0.06] [&.active]:border-brand-primary-light [&.active]:-translate-y-[3px] [&.active]:shadow-[0_8px_20px_rgba(140,98,57,0.08)] dark:[&.active]:shadow-[0_8px_20px_rgba(0,0,0,0.3)]" data-id="samrak">
+        <span class="font-bold text-brand-primary text-[1.15rem] flex items-center gap-2">🌸 삼락생태공원</span>
+        <p class="text-[0.88rem] text-brand-text-light leading-normal">끝없는 갈대밭과 계절 야생화 단지가 어우러진 초대형 자연 공원으로, 강아지가 다양한 냄새를 가득 맡을 수 있는 노즈워크 천국입니다.</p>
+        <div class="flex gap-[15px] text-[0.8rem] text-brand-primary-light font-semibold">
           <span>📍 부산 사상구</span>
           <span>🐾 추천: 봄 벚꽃길 산책</span>
         </div>
@@ -27,8 +27,8 @@
     </div>
 
     <!-- Right: Leaflet Interactive Map -->
-    <div class="map-wrapper">
-      <div id="map"></div>
+    <div class="map-wrapper bg-brand-card-item border border-brand-border rounded-[20px] p-2.5 shadow-custom flex flex-col gap-2.5 min-h-[350px]">
+      <div id="map" class="w-full h-full min-h-[300px] rounded-2xl z-10"></div>
     </div>
   </div>
 </div>

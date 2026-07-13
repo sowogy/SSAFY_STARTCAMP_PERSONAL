@@ -29,169 +29,14 @@
   --input-bg: #211a17;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/* Base custom transitions */
 body {
-  font-family: 'Gowun Dodum', 'Montserrat', sans-serif;
   background-color: var(--bg-color);
   color: var(--text-dark);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow-x: hidden;
-  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-/* Background Patterns */
-.bg-decor {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 163, 115, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
-  z-index: -1;
-  pointer-events: none;
-}
-.bg-decor-1 { top: -50px; left: -50px; }
-.bg-decor-2 { bottom: 50px; right: -50px; }
-
-/* Main Wrapper */
-.container {
-  width: 90%;
-  max-width: 800px;
-  margin: 40px auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Sequence 1: Header Animation (0s to 1.5s) */
-.header-section {
-  text-align: center;
-  margin-bottom: 30px;
-  animation: fadeInSequence 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-  opacity: 0;
-}
-
-.title {
-  font-family: 'Montserrat', 'Gowun Dodum', sans-serif;
-  font-size: 2.8rem;
-  font-weight: 700;
-  color: var(--primary-color);
-  letter-spacing: -1px;
-  margin-bottom: 5px;
-  position: relative;
-  display: inline-block;
-}
-
-.title::after {
-  content: '🐾';
-  font-size: 1.5rem;
-  position: absolute;
-  top: -5px;
-  right: -30px;
-  animation: wag 1.2s ease-in-out infinite alternate;
-}
-
-.subtitle {
-  font-size: 1.1rem;
-  color: var(--text-light);
-  margin-bottom: 25px;
-}
-
-/* Dog Photo Frame */
-.photo-frame {
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 8px solid #ffffff;
-  box-shadow: 0 15px 35px rgba(140, 98, 57, 0.12);
-  margin: 0 auto;
-  position: relative;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.photo-frame:hover {
-  transform: scale(1.04) rotate(2deg);
-  box-shadow: 0 20px 45px rgba(140, 98, 57, 0.18);
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: var(--transition);
-}
-
-/* Sequence 2: Content Section Animation (delay 1.5s) */
-.content-section {
-  width: 100%;
-  animation: fadeInSequence 1.5s cubic-bezier(0.25, 1, 0.5, 1) 1.5s forwards;
-  opacity: 0;
-}
-
-/* Navigation Tabs */
-.tabs {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.tab-btn {
-  font-family: 'Gowun Dodum', sans-serif;
-  font-weight: 600;
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  padding: 12px 24px;
-  border-radius: 30px;
-  color: var(--text-light);
-  cursor: pointer;
-  font-size: 1rem;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.tab-btn:hover {
-  color: var(--primary-color);
-  background-color: #ffffff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(140, 98, 57, 0.1);
-}
-
-.tab-btn.active {
-  color: #ffffff;
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-  box-shadow: 0 10px 25px rgba(140, 98, 57, 0.25);
-}
-
-/* SPA Component Container */
-.component-container {
-  width: 100%;
-  min-height: 320px;
-  background: var(--card-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--border-color);
-  border-radius: 24px;
-  padding: 35px;
-  box-shadow: var(--shadow);
-  position: relative;
-  transition: var(--transition);
-}
-
-/* Animations */
+/* Custom Keyframe Animations */
 @keyframes fadeInSequence {
   0% {
     opacity: 0;
@@ -211,20 +56,6 @@ body {
   100% { transform: rotate(15deg); }
 }
 
-/* Footer style */
-footer {
-  margin-top: 50px;
-  margin-bottom: 20px;
-  font-size: 0.85rem;
-  color: var(--text-light);
-  text-align: center;
-}
-
-/* Utility Animations for SPA mounting */
-.fade-in-component {
-  animation: compFadeIn 0.5s ease forwards;
-}
-
 @keyframes compFadeIn {
   from {
     opacity: 0;
@@ -236,86 +67,38 @@ footer {
   }
 }
 
-/* --- Theme Toggle Button --- */
-.theme-toggle {
-  position: fixed;
-  top: 25px;
-  right: 25px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  z-index: 999;
-  transition: var(--transition);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  outline: none;
+@keyframes bounceModalIcon {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-5px); }
 }
 
-.theme-toggle:hover {
-  transform: scale(1.1) rotate(15deg);
-  background-color: var(--card-item-bg);
-  box-shadow: 0 10px 25px rgba(140, 98, 57, 0.15);
+@keyframes slideInComment {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-[data-theme="dark"] .theme-toggle:hover {
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+/* Scrollbar styling for overflow lists */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
 }
 
-.theme-toggle:active {
-  transform: scale(0.95);
-}
-
-/* --- Dark Theme Component Overrides --- */
-[data-theme="dark"] .profile-card,
-[data-theme="dark"] .pref-section,
-[data-theme="dark"] .course-card,
-[data-theme="dark"] .map-wrapper,
-[data-theme="dark"] .donation-form,
-[data-theme="dark"] .donation-card,
-[data-theme="dark"] .modal-content,
-[data-theme="dark"] .comment-card,
-[data-theme="dark"] .guestbook-form {
-  background-color: var(--card-item-bg);
-  background: var(--card-item-bg);
-}
-
-[data-theme="dark"] .form-input {
-  background-color: var(--input-bg);
-}
-
-[data-theme="dark"] .form-input:focus {
-  background-color: var(--card-item-bg);
-}
-
-[data-theme="dark"] .photo-frame {
-  border-color: var(--card-item-bg);
-}
-
-[data-theme="dark"] .tab-btn.active {
-  color: #1a1512;
-  background-color: var(--primary-color);
-  border-color: var(--primary-color);
-  box-shadow: 0 10px 25px rgba(229, 185, 139, 0.25);
-}
-
-[data-theme="dark"] .submit-btn {
-  color: #1a1512;
-  background-color: var(--primary-color);
-}
-
-[data-theme="dark"] .submit-btn:hover {
-  background-color: #f0cba5;
-}
-
-/* Map Dark Mode Filters */
+/* Leaflet Map overrides for Dark Mode */
 [data-theme="dark"] .leaflet-tile-container {
   filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 }
@@ -329,14 +112,4 @@ footer {
 
 [data-theme="dark"] .map-popup-title {
   color: var(--primary-color);
-}
-
-@media (max-width: 600px) {
-  .theme-toggle {
-    top: 15px;
-    right: 15px;
-    width: 42px;
-    height: 42px;
-    font-size: 1.2rem;
-  }
 }
