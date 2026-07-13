@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyDog - 우리집 포동이 소개</title>
+  <meta name="description" content="우리집 반려동물 포동이의 이름, 나이, 좋아하는 것과 싫어하는 것을 소개하고, 자주 가는 산책 코스 위치 정보와 기부하기 기능이 포함된 귀여운 강아지 소개 페이지입니다.">
+  
+  <!-- Leaflet Map CSS (For Interactive Map Component) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="./CSS/main.css">
+  <link rel="stylesheet" href="./CSS/components/profile.css">
+  <link rel="stylesheet" href="./CSS/components/preferences.css">
+  <link rel="stylesheet" href="./CSS/components/course.css">
+  <link rel="stylesheet" href="./CSS/components/donation.css">
+</head>
+<body>
+  <!-- Decorative background circles -->
+  <div class="bg-decor bg-decor-1"></div>
+  <div class="bg-decor bg-decor-2"></div>
+
+  <div class="container">
+    <!-- Sequence 1: Header (Title & Image) -->
+    <header class="header-section" id="main-header">
+      <h1 class="title" id="app-title">MyDog</h1>
+      <p class="subtitle">우리집 귀염둥이 "포동이"를 소개합니다!</p>
+      
+      <div class="photo-frame" title="클릭해서 포동이의 다른 사진을 보세요!">
+        <img id="dog-photo" src="./picture/IMG_0418.JPG" alt="포동이 사진">
+      </div>
+      <p style="font-size: 0.8rem; color: var(--text-light); margin-top: 10px; cursor: pointer;" id="photo-hint">
+        (사진을 클릭하면 다른 사진이 나타나요! 🐾)
+      </p>
+    </header>
+
+    <!-- Sequence 2: Content Area (Tabs & Router) -->
+    <main class="content-section" id="main-content">
+      <!-- Navigation Tabs -->
+      <nav class="tabs" aria-label="메뉴 선택">
+        <button class="tab-btn active" data-tab="profile" id="tab-profile">
+          <span>📋</span> 기본 프로필
+        </button>
+        <button class="tab-btn" data-tab="preferences" id="tab-preferences">
+          <span>💖</span> 취향 저격
+        </button>
+        <button class="tab-btn" data-tab="course" id="tab-course">
+          <span>🌳</span> 산책 코스
+        </button>
+        <button class="tab-btn" data-tab="donation" id="tab-donation">
+          <span>💸</span> 기부하기
+        </button>
+      </nav>
+
+      <!-- Dynamic Component Render Area -->
+      <div id="component-render-area" class="component-container">
+        <!-- SPA Components will load dynamically here -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 MyDog Project. Created with ❤️ for Podong.</p>
+    </footer>
+  </div>
+
+  <!-- Leaflet Map JS (Required before main.js execution) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- JavaScript Module Entrypoint -->
+  <script type="module" src="./JS/main.js"></script>
+</body>
+</html>
