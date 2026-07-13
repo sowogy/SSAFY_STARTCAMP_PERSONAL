@@ -1,0 +1,2 @@
+# SSAFY_STARTCAMP_PERSONAL
+SSAFY Start Camp git 실습
